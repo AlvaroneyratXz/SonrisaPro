@@ -91,11 +91,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://sonrisapro.vercel.app/" },
-      { property: "og:image", content: "https://sonrisapro.vercel.app/og-sonrisa.png" },
+      { property: "og:image", content: "https://sonrisapro.vercel.app/og-sonrisa.jpg" },
+      { property: "og:image:secure_url", content: "https://sonrisapro.vercel.app/og-sonrisa.jpg" },
+      { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Sonrisa Pro Studio - Clínica dental en Surco" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://sonrisapro.vercel.app/og-sonrisa.png" },
+      { name: "twitter:image", content: "https://sonrisapro.vercel.app/og-sonrisa.jpg" },
     ],
     links: [
       {
