@@ -172,6 +172,9 @@ function buildMonthCalendarDays(year: number, monthIndex: number, minDate: Date)
 }
 
 function formatGoogleUtcDate(date: Date) {
+  if (Number.isNaN(date.getTime())) {
+    return '20260101T140000Z';
+  }
   return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 }
 
@@ -225,9 +228,12 @@ function buildGoogleCalendarUrl(dayValue: string, timeLabel: string, serviceName
   let minutes = 0;
 
   if (match) {
-    hours = Number(match[1]) % 12;
-    minutes = Number(match[2]);
-    if (match[3].toUpperCase() === 'PM') hours += 12;
+    const [, hourStr, minuteStr, period] = match;
+    if (hourStr && minuteStr && period) {
+      hours = Number(hourStr) % 12;
+      minutes = Number(minuteStr);
+      if (period.toUpperCase() === 'PM') hours += 12;
+    }
   }
 
   const localStart = new Date(year || 2026, (month || 1) - 1, day || 1, hours, minutes, 0);
