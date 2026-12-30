@@ -75,20 +75,27 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sonrisa Pro Studio" },
-      { name: "description", content: "Clínica dental ficticia en Surco con asistente virtual de demostración 24/7." },
+      { title: "Sonrisa Pro Studio | Tu sonrisa, nuestra especialidad" },
+      {
+        name: "description",
+        content: "Clínica dental ficticia en Surco con asistente virtual de demostración 24/7.",
+      },
       { name: "author", content: "Sonrisa Pro Studio" },
-      { property: "og:title", content: "Sonrisa Pro Studio" },
-      { property: "og:description", content: "Clínica dental ficticia en Surco con asistente virtual de demostración 24/7." },
+      { property: "og:title", content: "Sonrisa Pro Studio | Tu sonrisa, nuestra especialidad" },
+      {
+        property: "og:description",
+        content: "Clínica dental ficticia en Surco con asistente virtual de demostración 24/7.",
+      },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://sonrisapro.vercel.app/" },
+      { property: "og:image", content: "https://sonrisapro.vercel.app/og-sonrisa.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
-      
+      { name: "twitter:image", content: "https://sonrisapro.vercel.app/og-sonrisa.png" },
     ],
     links: [
       {
@@ -96,7 +103,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
